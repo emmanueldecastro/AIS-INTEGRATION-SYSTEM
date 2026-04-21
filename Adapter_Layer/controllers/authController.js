@@ -7,7 +7,6 @@ export const registerStudent= async (req, res) => {
         const studentProfile = {
             firstName, lastName, dob, course, major, address, status
         }
-
         const result = await AuthService.registerStudent(studentProfile);
         res.status(201).json({
         success: true,

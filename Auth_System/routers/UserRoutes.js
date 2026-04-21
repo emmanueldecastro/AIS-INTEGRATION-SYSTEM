@@ -4,12 +4,10 @@ import express from "express";
 
 const userRoutes = express.Router();
 
-//userRoutes.use(authHandler)
 userRoutes.get('/all', userController.fetchuser);
 
 userRoutes.post('/register', userController.Register);
 
 userRoutes.post('/login', userController.userLogin);
-
 
 export default userRoutes;

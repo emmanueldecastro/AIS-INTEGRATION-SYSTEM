@@ -4,7 +4,7 @@ import bcrypt, { compare } from 'bcryptjs';
 import jwt from "jsonwebtoken";
 
 export const getuser = async () => {
-  const [rows] = await pool.query("SELECT * FROM tbluser"); 
+  const [rows] = await pool.query("SELECT * FROM tbluser");
   return rows;
 };
 
@@ -55,7 +55,6 @@ export const createUser = async (userProfile, email, password) => {
         }
     );
     const result = await response.json();
-    //changes
 
     const [newUser] = await pool.query(
         "INSERT INTO tbluser (email, password) VALUES (?, ?)",
@@ -91,7 +90,7 @@ export const createUser = async (userProfile, email, password) => {
                                 {expiresIn: '1d'});
 
         return token;
-        
+
     }
 
     export const getUser = async (id) =>{
@@ -105,4 +104,3 @@ export const createUser = async (userProfile, email, password) => {
 
 
 
-    
